@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>休憩タイマー</title>
+
+    <link rel="stylesheet" href="CSS/sanitize.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap" rel="stylesheet">
+    <script src="JavaScript/script.js" defer></script>
+</head>
+
+<body class="yusei-magic-regular">
+
+    <!-- 使用方法リンクボタン（ドロワー④ / 修正案5） -->
+    <div class="howto-site-container" id="howtoSiteLinkBox">
+        <a href="howto.html" class="howto-site" target="_blank" rel="noopener noreferrer">
+            使用方法を見る
+        </a>
+    </div>
+
+    <!-- ローディング -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-flower">
+                <img src="images/siteIcon.png" alt="花の画像">
+            </div>
+
+            <p class="loading-text">
+                cultivate your break
+            </p>
+
+            <div class="loading-bar">
+                <span id="loadingBar"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- トップ画面 -->
+    <section id="topVisual" class="top-visual">
+        <img src="images/topImg.png" alt="" class="top-visual-image">
+
+        <div class="top-title" aria-label="cultivate a break">
+            cultivate your break
+        </div>
+
+        <div class="scroll-guide" aria-hidden="true">
+            <span>scroll</span>
+            <span class="scroll-arrow">↓</span>
+        </div>
+    </section>
+
+    <!-- メインコンテンツ -->
+    <div class="top-layout">
+
+        <main class="timer-container current-break">
+
+            <!-- 現在の休憩 -->
+            <div class="current-break current-label">
+                現在の休憩
+            </div>
+
+            <!-- 休憩内容 -->
+            <h1 class="break-name" id="currentBreakName">
+                休憩内容を選択してください
+            </h1>
+
+            <!-- 推奨時間 -->
+            <div class="recommended current-time">
+                <span>推奨</span>
+                <span id="currentBreakTime">〜分</span>
+            </div>
+
+            <!-- タイマー -->
+            <div class="timer-circle">
+                <div class="timer-content">
+                    <div id="timer">
+                        00:00
+                    </div>
+
+                    <div id="timer-status">
+                        休憩開始
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作ボタン（再生・一時停止） -->
+            <div class="controls">
+                <button id="startButton" class="control-button start-button"
+                    type="button" aria-label="タイマー開始">
+                    ▶
+                </button>
+
+                <button id="pauseButton" class="control-button pause-button"
+                    type="button" aria-label="タイマー一時停止">
+                    Ⅱ
+                </button>
+            </div>
+
+            <!-- 元break-effect-box位置：横一列アイコンバー（アイコン1〜4） -->
+            <div class="icon-toolbar" role="group" aria-label="機能メニュー">
+                <button type="button" class="icon-tool-btn" id="openBreakDrawerBtn"
+                    data-drawer="breakMenu" aria-label="休憩内容を選択">
+                    <img src="images/アイコン1.png" alt="休憩内容を選択">
+                </button>
+
+                <button type="button" class="icon-tool-btn" id="openGrowthDrawerBtn"
+                    data-drawer="growthHistoryDrawer" aria-label="花の成長と休憩履歴">
+                    <img src="images/アイコン2.png" alt="花の成長と休憩履歴">
+                </button>
+
+                <button type="button" class="icon-tool-btn" id="openResetDrawerBtn"
+                    data-drawer="resetDrawer" aria-label="計測終了・リセット">
+                    <img src="images/アイコン3.png" alt="計測終了・リセット">
+                </button>
+
+                <button type="button" class="icon-tool-btn" id="openHowtoDrawerBtn"
+                    data-drawer="howtoDrawer" aria-label="使用方法">
+                    <img src="images/アイコン4.png" alt="使用方法">
+                </button>
+            </div>
+
+        </main>
+
+        <!-- 旧flowerImg位置へ移動：休憩の効果 -->
+        <aside class="side-effect-panel" aria-label="休憩の効果">
+            <section class="break-effect-box">
+                <h2>休憩の効果</h2>
+
+                <p id="currentBreakEffect">
+                    休憩内容が選択されていません。
+                </p>
+            </section>
+        </aside>
+
+    </div>
+
+    <!-- 左ドロワー①：休憩メニュー（アイコン1 / 修正案1） -->
+    <aside id="breakMenu" class="left-drawer break-menu" aria-hidden="true">
+        <button id="menuToggle" class="drawer-close-toggle menu-toggle" type="button"
+            aria-label="休憩メニューを閉じる">
+            <span class="menu-tap">TAP</span>
+            <span id="menuArrow">←</span>
+        </button>
+
+        <!-- 休憩内容を選択 -->
+        <section class="break-selection">
+            <div class="section-label">
+                休憩内容を選択
+            </div>
+
+            <div id="breakList" class="break-list">
+                <!-- JavaScriptで生成 -->
+            </div>
+        </section>
+
+        <!-- 自由追加 -->
+        <section class="add-break">
+            <div class="section-label">
+                休憩内容自由追加
+            </div>
+
+            <div class="add-form">
+                <input type="text" id="breakInput" maxlength="20"
+                    aria-label="休憩内容">
+
+                <button id="addButton" type="button" aria-label="休憩を追加">
+                    →
+                </button>
+            </div>
+        </section>
+    </aside>
+
+    <!-- 左ドロワー②：花の成長 & 今日の休憩履歴（アイコン2 / 修正案2） -->
+    <aside id="growthHistoryDrawer" class="left-drawer growth-history-drawer" aria-hidden="true">
+        <button id="growthDrawerClose" class="drawer-close-toggle" type="button"
+            aria-label="花の成長と休憩履歴を閉じる">
+            <span class="menu-tap">TAP</span>
+            <span>←</span>
+        </button>
+
+        <figure class="drawer-flower-figure">
+            <figcaption id="illust-title">
+                花の成長
+            </figcaption>
+
+            <img src="images/イラスト土.jpg" alt="花の画像"
+                id="flowerImg" class="flowerImg">
+        </figure>
+
+        <!-- 今日の休憩履歴 -->
+        <section class="break-history">
+            <h2>今日の休憩履歴</h2>
+
+            <div id="historyList">
+                <!-- JavaScriptで生成 -->
+            </div>
+        </section>
+    </aside>
+
+    <!-- 左ドロワー③：今日の計測を終了する（アイコン3 / 修正案3） -->
+    <aside id="resetDrawer" class="left-drawer reset-drawer" aria-hidden="true">
+        <button id="resetDrawerClose" class="drawer-close-toggle" type="button"
+            aria-label="計測終了メニューを閉じる">
+            <span class="menu-tap">TAP</span>
+            <span>←</span>
+        </button>
+
+        <div class="drawer-center-content">
+            <button id="resetButton" class="end-measurement-btn reset-button" type="button">
+                今日の計測を終了する
+            </button>
+        </div>
+    </aside>
+
+    <!-- 左ドロワー④：使用方法を見る（アイコン4 / 修正案5） -->
+    <aside id="howtoDrawer" class="left-drawer howto-drawer" aria-hidden="true">
+        <button id="howtoDrawerClose" class="drawer-close-toggle" type="button"
+            aria-label="使用方法メニューを閉じる">
+            <span class="menu-tap">TAP</span>
+            <span>←</span>
+        </button>
+
+        <div class="drawer-center-content" id="howtoDrawerSlot">
+            <!-- #howtoSiteLinkBox をここに移動して表示 -->
+        </div>
+    </aside>
+
+    <!-- 最終確認モーダル（修正案4） -->
+    <div id="resetConfirmModal" class="confirm-modal-backdrop" aria-hidden="true" role="dialog"
+        aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="confirm-modal-card">
+            <h2 id="confirmModalTitle" class="confirm-modal-title">
+                今日の計測を終わりますか？
+            </h2>
+            <p class="confirm-modal-warning">
+                計測記録は全てリセットされます
+            </p>
+            <div class="confirm-modal-actions">
+                <button type="button" id="cancelResetBtn" class="confirm-btn confirm-btn-no">
+                    いいえ
+                </button>
+                <button type="button" id="confirmResetBtn" class="confirm-btn confirm-btn-yes">
+                    はい
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- モバイル版用左側メニュー用オーバーレイ -->
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <!-- モバイル版用画面下部ナビゲーション -->
+    <nav class="mobile-bottom-nav">
+
+        <button type="button" id="mobileMenuBtn" class="bottom-nav-btn"
+            aria-label="メニューを開く">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <circle cx="3" cy="6" r="1.5" fill="currentColor"></circle>
+                <circle cx="3" cy="12" r="1.5" fill="currentColor"></circle>
+                <circle cx="3" cy="18" r="1.5" fill="currentColor"></circle>
+            </svg>
+        </button>
+
+        <button type="button" id="scrollToTimerBtn" class="bottom-nav-btn"
+            aria-label="タイマーまでスクロール">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.2" />
+                <polyline points="16 14 12 10 8 14" fill="none"
+                    stroke="currentColor" />
+            </svg>
+        </button>
+
+        <button type="button" id="scrollToBottomBtn" class="bottom-nav-btn"
+            aria-label="最下部までスクロール">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.2" />
+                <polyline points="8 10 12 14 16 10" fill="none"
+                    stroke="currentColor" />
+            </svg>
+        </button>
+
+    </nav>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 cultivate your break</p>
+    </footer>
+
+</body>
+</html>
